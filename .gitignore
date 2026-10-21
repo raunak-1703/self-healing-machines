@@ -1,0 +1,28 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# MLflow local outputs
+mlruns/
+mlartifacts/
+
+# Generated artifacts
+models/
+outputs/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+data/raw/
