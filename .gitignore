@@ -1,28 +1,59 @@
+# =========================
 # Python virtual environment
+# =========================
 .venv/
 venv/
 
-# Python cache
+# =========================
+# Python cache / compiled files
+# =========================
 __pycache__/
 *.pyc
+*.py[cod]
 
-# Jupyter checkpoints
+# =========================
+# Jupyter
+# =========================
 .ipynb_checkpoints/
 
-# Environment variables
-.env
+# =========================
+# Testing & coverage
+# =========================
+.pytest_cache/
+.coverage
+htmlcov/
 
-# MLflow local outputs
+# =========================
+# Environment variables / secrets
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# MLflow
+# =========================
 mlruns/
 mlartifacts/
 
+# =========================
 # Generated artifacts
+# =========================
 models/
 outputs/
 
-# Editor and OS files
+# =========================
+# Datasets
+# =========================
+data/raw/
+
+# =========================
+# Editor settings
+# =========================
 .vscode/
+
+# =========================
+# OS files
+# =========================
 .DS_Store
 Thumbs.db
-
-data/raw/

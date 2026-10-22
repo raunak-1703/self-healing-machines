@@ -1,105 +1,98 @@
-# Self-Healing Machines 🚀
+# Self-Healing Machines — Predictive Maintenance for a Connected Fleet
 
-### Predictive Maintenance for a Connected Fleet
+A predictive maintenance prototype developed for the **Tata Elxsi TELIPORT Hackathon**.
 
-**Tata Elxsi TELIPORT Hackathon — Case Study 1**
+## Project Objective
 
-## Project Overview
-
-This project aims to build an end-to-end predictive maintenance system that monitors machine sensor readings, detects abnormal behavior, predicts Remaining Useful Life (RUL), and automatically generates maintenance work orders through a rule-based Triage Agent.
-
-The initial implementation uses the NASA C-MAPSS FD001 turbofan engine dataset.
-
-## Project Objectives
-
-- Clean and validate engine sensor data.
-- Generate rolling-window features to capture degradation trends.
-- Detect anomalous engine behavior.
-- Predict Remaining Useful Life (RUL) in operational cycles.
-- Track ML experiments and support a retraining demonstration using MLflow.
-- Automatically classify maintenance severity using a non-LLM rule-based agent.
-- Generate maintenance work orders.
-- Visualize fleet health through a Streamlit dashboard.
-
-## Technology Stack
-
-- **Language:** Python
-- **Development:** VS Code, Jupyter
-- **Data Processing:** pandas, NumPy
-- **Machine Learning:** scikit-learn
-- **Visualization:** Matplotlib, Seaborn
-- **MLOps (planned):** MLflow
-- **Dashboard (planned):** Streamlit
-- **Version Control:** Git and GitHub
+Build a system that monitors aircraft-engine sensor data, identifies abnormal behavior, estimates Remaining Useful Life (RUL), and supports proactive maintenance decisions.
 
 ## Dataset
 
-NASA C-MAPSS FD001 contains simulated aircraft-engine run-to-failure sensor observations.
+This project uses the NASA C-MAPSS Turbofan Engine Degradation Simulation Dataset.
 
-- 100 training engines
-- 100 testing engines
-- 21 sensor measurements
-- 3 operational settings
-- 1 operating condition
-- 1 fault mode (HPC degradation)
+**Current dataset:** FD001
 
-The dataset is not included in this repository.
+- 100 run-to-failure engine histories in the training dataset.
+- 21 sensor measurements and 3 operational settings.
+- Engine-level training and validation split to avoid sharing engine histories between partitions.
 
-Obtain the NASA C-MAPSS dataset and place the FD001 files inside `data/raw/`:
+The raw datasets are excluded from Git.
 
-- `train_FD001.txt`
-- `test_FD001.txt`
-- `RUL_FD001.txt`
+## Current Implementation
+
+**Completed:**
+- Dataset loading and structural validation.
+- Sensor-quality assessment and exploratory data analysis.
+- Training-only sensor selection.
+- Spike and flatline diagnostics.
+- Causal missing-value repair using bounded forward filling.
+- Rolling statistical feature generation.
+- Independent streaming state for multiple engines.
+- State export and restoration methods.
+- Automated tests for validation, rolling calculations, causality, and state handling.
+
+**Planned:**
+- Remaining Useful Life prediction.
+- Anomaly detection and health monitoring.
+- Maintenance recommendation logic.
+- Streamlit fleet monitoring dashboard.
+- End-to-end streaming simulation.
 
 ## Project Structure
 
 ```text
 self-healing-machines/
-├── data/
-│   └── raw/
+├── data/raw/                 # Local dataset files (Git-ignored)
 ├── notebooks/
-│   └── 01_data_exploration.ipynb
+│   ├── 01_data_exploration.ipynb
+│   └── 02_data_validation.ipynb
 ├── src/
-│   └── __init__.py
+│   ├── __init__.py
+│   ├── data_validation.py
+│   └── feature_engineering.py
 ├── tests/
-├── .gitignore
-├── README.md
-└── requirements.txt
+│   ├── test_data_validation.py
+│   ├── test_feature_engineering.py
+│   └── test_streaming_state.py
+├── requirements.txt
+└── README.md
 ```
 
 ## Getting Started
 
-Use Python 3.13 and create a virtual environment.
+Create and activate a Python virtual environment:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
 python -m pip install -r requirements.txt
 ```
 
-Open `notebooks/01_data_exploration.ipynb` in VS Code and select the project's `.venv` kernel.
+Place the FD001 dataset files inside `data/raw/`, including `train_FD001.txt`.
 
-## Current Development Status
+Run the automated tests:
 
-**Milestone 1 — Project Setup (in progress)**
+```powershell
+python -m pytest tests/ -v
+```
 
-The first Jupyter notebook successfully loads and inspects the FD001 training dataset.
+Open `notebooks/02_data_validation.ipynb` in VS Code and execute the cells using the project's Python environment.
 
-Later milestones will implement the ML models, MLOps workflow, triage agent, work-order generation, Streamlit dashboard, and integrated pipeline.
+## Engineering Principles
 
-## Development Principles
+- **Causal processing:** Future sensor readings must not influence earlier features.
+- **Engine isolation:** Each engine maintains its own processing history.
+- **Leakage-aware evaluation:** Complete engines are held out for validation.
+- **Data-quality awareness:** Genuine and repaired readings are distinguishable.
+- **Reusable implementation:** Common logic is shared between notebooks, tests and future applications.
 
-- Prevent data leakage through engine-level validation splitting.
-- Use only information available up to the current prediction cycle.
-- Preserve the official test dataset for final evaluation.
-- Keep raw data unchanged.
-- Develop reusable, testable Python modules.
-- Track development through milestone-based Git commits.
+## Status
 
-## License and Dataset Attribution
+**Milestone 2 — Data engineering and automated testing implemented.**
 
-Dataset: NASA C-MAPSS simulated turbofan engine degradation data.
-
-Reference: Saxena, A., Goebel, K., Simon, D., and Eklund, N. (2008), *Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation*.
-
-The project's software license has not yet been selected.
+RUL prediction and the application dashboard are not yet implemented.
